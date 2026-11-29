@@ -1,5 +1,5 @@
 ---
-name: setup
+name: buildship-setup
 description: Install BuildShip on this Mac and start a BuildShip project. BuildShip is a framework for backend workflows written as Go files (workflows/*.bs.go) that it serves as HTTP endpoints and draws as flow diagrams. Use when the user asks for BuildShip by name (to install, set up or upgrade it, to start a BuildShip project, or to build a BuildShip workflow) and the buildship command is not installed or the current folder is not a BuildShip project yet. Do not use it for backend work the user did not ask to do with BuildShip. Inside a BuildShip project, the project's own skill (.claude/skills/buildship/SKILL.md) is the one that says how to write workflows.
 ---
 
@@ -55,6 +55,6 @@ buildship init my-app        # a new folder; or `buildship init` for the current
 
 ## 3. Hand over to the project's skill
 
-Read `.claude/skills/buildship/SKILL.md` in the project, all of it, and follow it for everything from here: writing workflows, running `buildship check` and `buildship dev`, and showing the user the result. A skill that was written during this session may not be loaded by itself, so read the file rather than waiting for it to appear.
+Read `.claude/skills/buildship/SKILL.md` in the project, all of it, and follow it for everything from here: writing workflows, running `buildship check` and `buildship dev`, and showing the user the result. This holds for any coding agent: the file is an ordinary file you can read by its path, and the project's `AGENTS.md` points to it too. A skill that was written during this session may not be loaded by itself, so read the file rather than waiting for it to appear.
 
 The project's skill says what to tell the user once the project is made (under `init`): where to see their workflows, and what they can ask for next. If you installed BuildShip in this session, start with one line that it is installed.

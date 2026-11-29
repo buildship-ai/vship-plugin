@@ -1,0 +1,8 @@
+{
+  "name": "buildship",
+  "version": "0.1.1",
+  "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows.",
+  "author": { "name": "BuildShip" },
+  "homepage": "https://github.com/buildship-ai/vship-plugin",
+  "keywords": ["buildship", "workflows", "go", "backend"]
+}

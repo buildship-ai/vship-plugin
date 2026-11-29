@@ -1,12 +1,16 @@
 # BuildShip (beta)
 
-Visual workflows written as plain Go: each workflow is one file that BuildShip serves as an HTTP endpoint and draws as a flow diagram. This repository holds what beta users install: the installer, the releases of the `buildship` command, and the Claude Code plugin that lets your agent set BuildShip up for you.
+Visual workflows written as plain Go: each workflow is one file that BuildShip serves as an HTTP endpoint and draws as a flow diagram. This repository holds what beta users install: the installer, the releases of the `buildship` command, and a short skill that lets your coding agent set BuildShip up for you.
 
 **The beta runs on macOS only** (Apple silicon and Intel). Linux and Windows are not supported yet.
 
-## Let your agent set it up (Claude Code)
+## Let your agent set it up
 
-Add the plugin, then ask Claude for BuildShip: "Use BuildShip to make me a workflow that greets a user by name."
+The skill is [`skills/buildship-setup`](skills/buildship-setup/SKILL.md), a `SKILL.md` in the open Agent Skills format that Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other coding agents read. When you ask for BuildShip and it is not installed, your agent says what it will install and runs the installer below; then it runs `buildship init` and follows the skill that `init` writes into the project, which is the one that says how to write workflows and stays current when BuildShip is upgraded. It does nothing for backend work you did not ask to do with BuildShip.
+
+Once it is added, ask your agent: "Use BuildShip to make me a workflow that greets a user by name."
+
+### Claude Code
 
 ```
 /plugin install buildship --marketplace buildship-ai/vship-plugin
@@ -14,7 +18,17 @@ Add the plugin, then ask Claude for BuildShip: "Use BuildShip to make me a workf
 
 On a Claude Code older than 2.1.275, add the marketplace first: `/plugin marketplace add buildship-ai/vship-plugin`, then `/plugin install buildship@vship`.
 
-The plugin holds one short skill, `buildship:setup`. When you ask for BuildShip and it is not installed, Claude says what it will install and runs the installer below; then it runs `buildship init` and follows the skill that `init` writes into the project, which is the one that says how to write workflows and stays current when BuildShip is upgraded. It does nothing for backend work you did not ask to do with BuildShip.
+### Codex, Cursor, Gemini CLI, Copilot and other agents
+
+With Node.js 22.20 or later, [`skills`](https://github.com/vercel-labs/skills) puts the skill where each agent it finds on your Mac looks for skills:
+
+```sh
+npx skills add buildship-ai/vship-plugin -g
+```
+
+Add `-a codex` (or `cursor`, `gemini-cli`, `github-copilot`, …) to choose the agent.
+
+Without Node.js, copy the `skills/buildship-setup` folder into your agent's skills folder yourself: `~/.codex/skills`, `~/.cursor/skills`, `~/.gemini/skills` or `~/.claude/skills`. Or, in any agent that can read a web page, say: "Read https://raw.githubusercontent.com/buildship-ai/vship-plugin/main/skills/buildship-setup/SKILL.md and follow it to set up BuildShip." Every route ends the same way: the agent reads that one file.
 
 ## Install by hand
 

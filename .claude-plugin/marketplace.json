@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "buildship",
-      "source": "./plugins/buildship",
-      "description": "Lets Claude install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows."
+      "source": "./",
+      "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows."
     }
   ]
 }
