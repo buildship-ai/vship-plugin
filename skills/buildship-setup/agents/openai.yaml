@@ -1,0 +1,7 @@
+interface:
+  display_name: "BuildShip Setup"
+  short_description: "Install BuildShip and start a project"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#2D76E9"
+  default_prompt: "Use $buildship-setup to install BuildShip on this Mac and start a project."

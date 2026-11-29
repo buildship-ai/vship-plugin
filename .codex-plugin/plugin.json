@@ -1,0 +1,22 @@
+{
+  "name": "buildship",
+  "version": "0.1.2",
+  "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows.",
+  "author": { "name": "BuildShip" },
+  "homepage": "https://github.com/buildship-ai/vship-plugin",
+  "repository": "https://github.com/buildship-ai/vship-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["buildship", "workflows", "go", "backend"],
+  "interface": {
+    "displayName": "BuildShip",
+    "shortDescription": "Set up BuildShip on your Mac",
+    "longDescription": "BuildShip turns backend workflows written as plain Go files into HTTP endpoints and flow diagrams. This plugin has one skill: when you ask for BuildShip, it installs it on your Mac (the buildship command, and the Go it builds with, in ~/.buildship), starts a project, and hands over to the project's own skill for writing workflows. The beta runs on macOS only. It does nothing for backend work you did not ask to do with BuildShip.",
+    "developerName": "BuildShip",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": ["Use BuildShip to make me a workflow that greets a user by name."],
+    "brandColor": "#2D76E9",
+    "composerIcon": "./assets/composer-icon.png",
+    "logo": "./assets/logo.png"
+  }
+}
