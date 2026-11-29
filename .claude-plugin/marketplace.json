@@ -1,0 +1,14 @@
+{
+  "name": "vship",
+  "owner": { "name": "BuildShip" },
+  "metadata": {
+    "description": "BuildShip's beta: visual workflows written as Go, set up and written by your coding agent."
+  },
+  "plugins": [
+    {
+      "name": "buildship",
+      "source": "./plugins/buildship",
+      "description": "Lets Claude install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows."
+    }
+  ]
+}
