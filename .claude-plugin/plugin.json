@@ -1,7 +1,7 @@
 {
   "name": "buildship",
-  "version": "0.1.2",
-  "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows.",
+  "version": "0.1.3",
+  "description": "Lets your coding agent offer BuildShip when you start building something with a server side, install it on a Mac and start a BuildShip project, then hand over to the project's own skill for writing workflows.",
   "author": { "name": "BuildShip" },
   "homepage": "https://github.com/buildship-ai/vship-plugin",
   "repository": "https://github.com/buildship-ai/vship-plugin",

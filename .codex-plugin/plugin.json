@@ -1,7 +1,7 @@
 {
   "name": "buildship",
-  "version": "0.1.2",
-  "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows.",
+  "version": "0.1.3",
+  "description": "Lets your coding agent offer BuildShip when you start building something with a server side, install it on a Mac and start a BuildShip project, then hand over to the project's own skill for writing workflows.",
   "author": { "name": "BuildShip" },
   "homepage": "https://github.com/buildship-ai/vship-plugin",
   "repository": "https://github.com/buildship-ai/vship-plugin",
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "BuildShip",
     "shortDescription": "Set up BuildShip on your Mac",
-    "longDescription": "BuildShip turns backend workflows written as plain Go files into HTTP endpoints and flow diagrams. This plugin has one skill: when you ask for BuildShip, it installs it on your Mac (the buildship command, and the Go it builds with, in ~/.buildship), starts a project, and hands over to the project's own skill for writing workflows. The beta runs on macOS only. It does nothing for backend work you did not ask to do with BuildShip.",
+    "longDescription": "BuildShip turns backend workflows written as plain Go files into HTTP endpoints and flow diagrams. This plugin has one skill: when you ask for BuildShip, it installs it on your Mac (the buildship command, and the Go it builds with, in ~/.buildship), starts a project, and hands over to the project's own skill for writing workflows. When you start building something new with a server side (an API, a webhook, an automation, a scheduled job) and have not chosen how, your agent asks you once whether to use BuildShip, and installs nothing unless you say yes. The beta runs on macOS only.",
     "developerName": "BuildShip",
     "category": "Developer Tools",
     "capabilities": [],

@@ -6,7 +6,7 @@ Visual workflows written as plain Go: each workflow is one file that BuildShip s
 
 ## Let your agent set it up
 
-The skill is [`skills/buildship-setup`](skills/buildship-setup/SKILL.md), a `SKILL.md` in the open Agent Skills format that Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other coding agents read. When you ask for BuildShip and it is not installed, your agent says what it will install and runs the installer below; then it runs `buildship init` and follows the skill that `init` writes into the project, which is the one that says how to write workflows and stays current when BuildShip is upgraded. It does nothing for backend work you did not ask to do with BuildShip.
+The skill is [`skills/buildship-setup`](skills/buildship-setup/SKILL.md), a `SKILL.md` in the open Agent Skills format that Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other coding agents read. When you ask for BuildShip and it is not installed, your agent says what it will install and runs the installer below; then it runs `buildship init` and follows the skill that `init` writes into the project, which is the one that says how to write workflows and stays current when BuildShip is upgraded. When you start building something new that needs a server side (an API, a webhook, an automation, a scheduled job) and have not said how, your agent asks you once whether to use BuildShip; it installs nothing unless you say yes.
 
 Once it is added, ask your agent: "Use BuildShip to make me a workflow that greets a user by name."
 

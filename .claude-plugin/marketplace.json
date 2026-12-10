@@ -8,7 +8,7 @@
     {
       "name": "buildship",
       "source": "./",
-      "description": "Lets your coding agent install BuildShip on a Mac and start a BuildShip project, then hands over to the project's own skill for writing workflows."
+      "description": "Lets your coding agent offer BuildShip when you start building something with a server side, install it on a Mac and start a BuildShip project, then hand over to the project's own skill for writing workflows."
     }
   ]
 }
