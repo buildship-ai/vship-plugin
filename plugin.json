@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "buildship",
+  "version": "0.1.4",
+  "description": "Lets your coding agent offer BuildShip when you start building something with a server side, install it on a Mac and start a BuildShip project, then hand over to the project's own skill for writing workflows.",
+  "author": { "name": "BuildShip" },
+  "homepage": "https://github.com/buildship-ai/vship-plugin",
+  "repository": "https://github.com/buildship-ai/vship-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["buildship", "workflows", "go", "backend"]
+}
