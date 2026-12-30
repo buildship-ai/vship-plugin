@@ -1,47 +1,110 @@
 # BuildShip (beta)
 
-Visual workflows written as plain Go: each workflow is one file that BuildShip serves as an HTTP endpoint and draws as a flow diagram. This repository holds what beta users install: the installer, the releases of the `buildship` command, and a short skill that lets your coding agent set BuildShip up for you.
+**Your coding agent writes the backend in plain Go. You read it as a flow diagram.**
 
-**The beta runs on macOS only** (Apple silicon and Intel). Linux and Windows are not supported yet.
+Each workflow is one Go file that BuildShip serves as an HTTP endpoint and draws as a flow. This is the beta of the new [BuildShip](https://buildship.com), rebuilt for coding agents.
 
-## Let your agent set it up
+> The beta runs on **macOS only** (Apple silicon and Intel). Linux and Windows are not supported yet.
 
-The skill is [`skills/buildship-setup`](skills/buildship-setup/SKILL.md), a `SKILL.md` in the open Agent Skills format that Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and other coding agents read. When you ask for BuildShip and it is not installed, your agent says what it will install and runs the installer below; then it runs `buildship init` and follows the skill that `init` writes into the project, which is the one that says how to write workflows and stays current when BuildShip is upgraded. When you start building something new that needs a server side (an API, a webhook, an automation, a scheduled job) and have not said how, your agent asks you once whether to use BuildShip; it installs nothing unless you say yes.
+## Why BuildShip?
 
-Once it is added, ask your agent: "Use BuildShip to make me a workflow that greets a user by name."
+Agents write code faster than anyone can review it. BuildShip lets you see what yours built without reading every line.
 
-### Claude Code
+- **The code is the diagram.** Each step's comment becomes a card in the flow, so the diagram can't drift from what runs.
+- **Every run is recorded.** See what went in and out of each step, with no logging code to write.
+- **It's ordinary Go.** A project builds into one program that you can host yourself or deploy to BuildShip.
 
-```
-/plugin install buildship --marketplace buildship-ai/vship-plugin
-```
-
-On a Claude Code older than 2.1.275, add the marketplace first: `/plugin marketplace add buildship-ai/vship-plugin`, then `/plugin install buildship@vship`.
-
-### Codex, Cursor, Gemini CLI, Copilot and other agents
-
-With Node.js 22.20 or later, [`skills`](https://github.com/vercel-labs/skills) puts the skill where each agent it finds on your Mac looks for skills:
-
-```sh
-npx skills add buildship-ai/vship-plugin -g
+```go
+// Step: Is the name missing? - The caller is told how to ask.
+if input.Name == "" {
+	return buildship.Errorf(http.StatusBadRequest, `send a JSON body like {"name": "Ada"}`)
+}
 ```
 
-Add `-a codex` (or `cursor`, `gemini-cli`, `github-copilot`, …) to choose the agent.
+**Use it for** APIs, webhooks, scheduled jobs, automations and AI features. **Look elsewhere for** front ends, one-off scripts, or a project that already has a backend you're happy with.
 
-Without Node.js, copy the `skills/buildship-setup` folder into your agent's skills folder yourself: `~/.codex/skills`, `~/.cursor/skills`, `~/.gemini/skills` or `~/.claude/skills`. Or, in any agent that can read a web page, say: "Read https://raw.githubusercontent.com/buildship-ai/vship-plugin/main/skills/buildship-setup/SKILL.md and follow it to set up BuildShip." Every route ends the same way: the agent reads that one file.
+## Quick start
 
-## Install by hand
+You don't need an account, or Go installed.
+
+**1. Install BuildShip**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/buildship-ai/vship-plugin/main/install.sh | sh
 ```
 
-It puts the command in `~/.buildship/bin/buildship` and the Go that BuildShip builds workflows with in `~/.buildship/go` (your own Go, if you have one, is left alone), and adds `~/.buildship/bin` to the `PATH` in your shell's startup file. Every download is checked against the release's `checksums.txt`. Run it again to upgrade; `BUILDSHIP_VERSION=0.2.0` installs a particular release. The comments at the top of [`install.sh`](install.sh) list the other settings.
+**2. Open a new terminal, then create a project and start it**
 
 ```sh
 buildship init my-app && cd my-app && buildship dev
 ```
 
-## Uninstall
+**3. Open the address it prints**, usually <http://localhost:3000/_buildship/>, to see the starter workflow as a flow. To call it:
 
-Delete `~/.buildship`, and the two lines under `# BuildShip` in your shell's startup file (`~/.zshrc`, `~/.bash_profile` or `~/.config/fish/conf.d/buildship.fish`).
+```sh
+curl -X POST http://localhost:3000/hello -d '{"name": "Ada"}'
+```
+
+**4. Open `my-app` in your coding agent and ask for what you need**, such as "Add a workflow that saves sign-ups from a form." The project comes with instructions that teach your agent how to write workflows.
+
+## Install from your coding agent
+
+Prefer to let your agent do the setup? Add this plugin, then ask: **"Use BuildShip to make me a workflow that greets a user by name."**
+
+**Claude Code**
+
+```
+/plugin install buildship --marketplace buildship-ai/vship-plugin
+```
+
+**Codex**
+
+```sh
+codex plugin marketplace add buildship-ai/vship-plugin
+codex plugin add buildship@vship
+```
+
+**Cursor**: in **Settings → Plugins**, paste `https://github.com/buildship-ai/vship-plugin` and add BuildShip.
+
+**GitHub Copilot CLI**
+
+```sh
+copilot plugin marketplace add buildship-ai/vship-plugin
+copilot plugin install buildship@vship
+```
+
+**Google Antigravity**: in **Customizations → Plugins**, choose **Install from URL** and enter `https://github.com/buildship-ai/vship-plugin`.
+
+**Gemini CLI and other agents** (needs Node.js 22.20 or later)
+
+```sh
+npx skills add buildship-ai/vship-plugin -g
+```
+
+The plugin holds one [setup skill](skills/buildship-setup/SKILL.md). It installs BuildShip, creates a project, then hands over to that project's own instructions. It may also suggest BuildShip once when you start building a new backend, and it installs nothing unless you say yes.
+
+## Go live
+
+- **On BuildShip:** choose **Save and deploy** in the app, or ask your agent to deploy. You'll need to sign in.
+- **On your own servers:** `buildship build -o host` builds your project into a single Linux program. Set `PORT` and your keys as environment variables, then run it.
+
+## Update
+
+Run the install command again to update BuildShip. To update the plugin:
+
+| Agent | Command |
+|---|---|
+| Claude Code | `claude plugin marketplace update vship && claude plugin update buildship@vship` |
+| Codex | `codex plugin marketplace upgrade vship` |
+| Copilot CLI | `copilot plugin update buildship@vship` |
+| `npx skills` | `npx skills update buildship-setup -g` |
+
+## What the installer changes
+
+It puts the `buildship` command and its own copy of Go in `~/.buildship`, and adds `~/.buildship/bin` to your `PATH`. Any Go you already have is left alone, and every download is checked against the release's checksums. [`install.sh`](install.sh) lists the optional settings.
+
+**To uninstall,** delete `~/.buildship` and the lines under `# BuildShip` in your shell's startup file (`~/.zshrc`, `~/.bash_profile` or `~/.config/fish/conf.d/buildship.fish`).
+
+## License
+
+This repository is licensed under [Apache 2.0](LICENSE).
